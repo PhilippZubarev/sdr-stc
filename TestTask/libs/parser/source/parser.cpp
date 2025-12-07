@@ -1,6 +1,13 @@
 #include "parser/parser.h"
 
 using json = nlohmann::json;
+const char* Tran = "TransferParams";
+const char* Id = "id";
+const char* Type = "Type";
+const char* BufSz = "BufferSize";
+const char* PacSz = "PackageSize";
+const char* AddPar = "AdditionalParams";
+const char* Time = "time";
 
 Parser Parser::parse(const std::string& filename){
 	Parser res; //Переменная с результатом
@@ -12,14 +19,14 @@ Parser Parser::parse(const std::string& filename){
 	json j;
 	file >> j; //Запись файла в переменную для парсинга
 	
-		res.par.id = j["TransferParams"]["id"].get<std::size_t>();
-		if (j["TransferParams"]["Type"].get<std::size_t>() == 0) res.par.type = TransferParams::Type::single;
-		else if (j["TransferParams"]["Type"].get<std::size_t>() == 1) res.par.type = TransferParams::Type::loop;
+		res.par.id = j[Tran][Id].get<std::size_t>();
+		if (j[Tran][Type].get<std::size_t>() == 0) res.par.type = TransferParams::Type::single;
+		else if (j[Tran][Type].get<std::size_t>() == 1) res.par.type = TransferParams::Type::loop;
 		else {std::cout << "Wrong type" << std::endl; exit(2);}
-		res.par.bufferSize = j["TransferParams"]["BufferSize"].get<std::size_t>();
-		res.par.packageSize = j["TransferParams"]["PackageSize"].get<std::size_t>();
+		res.par.bufferSize = j[Tran][BufSz].get<std::size_t>();
+		res.par.packageSize = j[Tran][PacSz].get<std::size_t>();
 
-		res.add = j["AdditionalParams"]["time"].get<std::size_t>();
+		res.add = j[AddPar][Time].get<std::size_t>();
 	
 	
 	return res;
